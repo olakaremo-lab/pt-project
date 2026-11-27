@@ -1,0 +1,36 @@
+import { useEffect, useState } from "react";
+import type { Customer } from "../types";
+import { DataGrid, type GridColDef } from "@mui/x-data-grid";
+import { getAllCustomers } from "../ptapi";
+
+function CustomerList() {
+  const [customers, setCustomers] = useState<Customer[]>([]);
+
+  const columns: GridColDef[] = [
+    { field: "firstname", headerName: "Firstname", flex: 1 },
+    { field: "lastname", headerName: "Lastname", flex: 1 },
+    { field: "streetaddress", headerName: "Streetaddress", flex: 1 },
+    { field: "postcode", headerName: "Postcode", flex: 1 },
+    { field: "city", headerName: "City", flex: 1 },
+    { field: "email", headerName: "Email", flex: 1 },
+    { field: "phone", headerName: "Phone", flex: 1 },
+  ];
+
+  useEffect(() => {
+    getAllCustomers()
+      .then(data => setCustomers(data))
+      .catch(err => console.error(err));
+  }, []);
+
+  return (
+    <div style={{ height: 500, width: "100%" }}>
+      <DataGrid
+        rows={customers}
+        columns={columns}
+        getRowId={(row) => row._links.self.href}
+      />
+    </div>
+  );
+}
+
+export default CustomerList;
