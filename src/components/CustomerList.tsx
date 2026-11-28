@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import type { Customer } from "../types";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { getAllCustomers } from "../ptapi";
-
-
+import AddCustomer from "./AddCustomer";
 
 function CustomerList(){
     const [customers, setCustomers]=useState <Customer[]>([]);
@@ -31,6 +30,7 @@ function CustomerList(){
     
     return(
         <>
+        <AddCustomer getCustomer={getCustomers}/> 
         <div style={{flex:1, height: 550, marginTop: 10}}>
             <DataGrid
             rows={customers || []}

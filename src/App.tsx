@@ -17,7 +17,7 @@ function App() {
           <Toolbar>
             
             <Typography variant="h6" sx={{ flexGrow: 1 }}>
-              My Application
+              PT-Application
             </Typography>
 
             <Link to="/" style={{ color: 'white', marginRight: '20px' }}>
