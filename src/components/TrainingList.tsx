@@ -1,38 +1,34 @@
 import { useEffect, useState } from "react";
-import type { Customer } from "../types";
+import type { Training } from "../types";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
-import { getAllCustomers } from "../ptapi";
+import { getAllTrainings } from "../ptapi";
+
 
 
 
 function TrainingList(){
-    const [customers, setCustomers]=useState <Customer[]>([]);
+    const [trainings, setTrainings]=useState <Training[]>([]);
 
     const columns: GridColDef[]=[
-    {field: 'firstname', headerName: 'Firstname', flex: 1 },
-    { field: 'lastname',  headerName: 'Lastname', flex: 1 },
-    { field: 'streetaddress',  headerName: 'Streetaddress',flex:1.5 },
-    { field: 'city', headerName: 'City', flex: 1 },
-    { field: 'email',  headerName: 'Email', flex: 1.5 },
-    { field: 'postcode',  headerName: 'postcode', flex: 1 },
-    { field: 'phone', headerName: 'Phone', flex: 1 },
+    {field: 'date', headerName: 'Date', flex: 1 },
+    { field: 'duration',  headerName: 'Duration', flex: 1 },
+    { field: 'activity',  headerName: 'Activity',flex:1.5 },
     ]
 
-    const getCustomers = () => {
-        getAllCustomers()
-        .then(data=>setCustomers(data))
-        .catch(err => console.error(err))
+    const getTrainings = () => {
+        getAllTrainings()
+        .then(data=>setTrainings(data))
+        .catch(err=> console.error(err))
     }
-
     useEffect(()=>{
-        getCustomers();
+        getTrainings();
     }, [])
     
     return(
         <>
         <div style={{flex:1, height: 550, marginTop: 10}}>
             <DataGrid
-            rows={customers || []}
+            rows={trainings || []}
             columns={columns}
             getRowId={(row) => row._links.self.href}
             />

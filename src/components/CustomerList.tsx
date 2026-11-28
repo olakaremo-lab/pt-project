@@ -16,6 +16,7 @@ function CustomerList(){
     { field: 'email',  headerName: 'Email', flex: 1.5 },
     { field: 'postcode',  headerName: 'postcode', flex: 1 },
     { field: 'phone', headerName: 'Phone', flex: 1 },
+    { field: '_links.self.href', headerName: '', flex: 1 }
     ]
 
     const getCustomers = () => {
