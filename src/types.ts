@@ -19,6 +19,18 @@ export type Customer = {
     }
 }
 
+export type CustomerForm = {
+    firstname: string 
+    lastname:  string
+    streetaddress: string
+    postcode: string
+    city: string
+    email: string
+    phone: string
+    
+}
+
+
 export type Training={
     date: string
     duration:number

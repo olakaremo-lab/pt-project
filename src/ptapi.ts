@@ -21,7 +21,7 @@ export function getAllTrainings(){
         })
         .then(data => data._embedded.trainings);
     }
-
+    
 export function addCustomer(customer: CustomerForm) {
     return fetch(import.meta.env.VITE_API_URL + "customers", {
       method: 'POST',
@@ -33,5 +33,16 @@ export function addCustomer(customer: CustomerForm) {
         throw new Error("Error when adding a new customer");
 
       return response.json();
+    })
+}
+
+
+export function deleteCustomer(url: string){
+    return fetch(url,
+    {method: 'delete'})
+    .then(response=>{
+        if (!response.ok)
+            throw new Error("Error when deleting a customer")
+    return response.json();
     })
 }
