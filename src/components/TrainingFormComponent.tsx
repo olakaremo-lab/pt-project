@@ -18,7 +18,7 @@ function TrainingFormComponent({ training, setTraining, customers }: TrainingFor
             required
             type="date"
             value={training.date}
-            label="date"
+            label=""
             onChange={e=>setTraining({...training, date: e.target.value})}
             />
 
@@ -31,7 +31,7 @@ function TrainingFormComponent({ training, setTraining, customers }: TrainingFor
        
             <TextField
             required
-            label="streetaddress"
+            label="activity"
             value={training.activity}
             onChange={e=>setTraining({...training, activity: e.target.value})}
             />

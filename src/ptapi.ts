@@ -70,7 +70,7 @@ export function addTraining(training: TrainingForm) {
     })
 }
 
-export function deleteTraining(url: string){
+export function deleteTraining(url:string){
     return fetch(url,
     {method: 'delete'})
     .then(response=>{

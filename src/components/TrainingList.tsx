@@ -15,7 +15,10 @@ function TrainingList(){
         valueFormatter:(value)=>
             new Date(value).toLocaleDateString('fi-Fi')
      },
-    { field: 'duration',  headerName: 'Duration', flex: 1 },
+    { field: 'duration',  headerName: 'Duration', flex: 1,
+        renderCell:(params)=>`${params.value} min`
+     },
+
     { field: 'activity',  headerName: 'Activity',flex:1.5 },
     { field: 'customer',  headerName: 'Customer',flex:2,
         valueGetter:(value, row) =>{
@@ -34,7 +37,6 @@ function TrainingList(){
             </IconButton>
     
     }
-
     ]
 
     const getTrainings = () => {
@@ -42,7 +44,7 @@ function TrainingList(){
         .then(data=>setTrainings(data))
         .catch(err=> console.error(err))
     }
-
+    
     const handleDelete=(id: number)=>{
             if(window.confirm("Deleting customer also deletes their trainings!")){
             const url =import.meta.env.VITE_API_URL + "trainings/"+id;
@@ -57,7 +59,6 @@ function TrainingList(){
         getTrainings();
     }, [])
 
-    
     return(
         <>
          <AddTraining getTraining={getTrainings}/>

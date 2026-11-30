@@ -45,7 +45,7 @@ function AddTraining({getTraining}: AddTrainingProps){
     };
     return(
         <>
-        <Button variant="outlined" onClick={handleClickOpen}>Add customer</Button>
+        <Button variant="outlined" onClick={handleClickOpen}>Add training</Button>
         <Dialog open={open} onClose={handleClose}>
         <DialogTitle>New training</DialogTitle>
 

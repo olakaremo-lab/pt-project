@@ -5,6 +5,7 @@ import { deleteCustomer, getAllCustomers } from "../ptapi";
 import AddCustomer from "./AddCustomer";
 import { IconButton } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
+import UpdateCustomers from "./UpdateCustomers";
 
 function CustomerList(){
     const [customers, setCustomers]=useState <Customer[]>([]);
@@ -17,12 +18,17 @@ function CustomerList(){
     { field: 'email',  headerName: 'Email', flex: 2.5 },
     { field: 'postcode',  headerName: 'postcode', flex: 1 },
     { field: 'phone', headerName: 'Phone', flex: 1.5 },
-    { field: '_links.self.href', headerName: '',
+    { field: '_links.self.href', headerName: 'Delete',
     renderCell:(params)=>
         <IconButton onClick={()=>handleDelete(params.row._links.self.href)}>
             <DeleteIcon color="error"/>
         </IconButton>
-     }
+     },
+    { field: '', headerName: 'Edit',
+        renderCell:(params)=>
+            <UpdateCustomers getCustomers={getCustomers} customerdata={params.row}/>
+        
+    }
     ]
 
     const getCustomers = () => {
