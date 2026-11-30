@@ -27,9 +27,7 @@ export type CustomerForm = {
     city: string
     email: string
     phone: string
-    
 }
-
 
 export type Training={
     date: string
@@ -47,4 +45,30 @@ export type Training={
         }
 
     }
+}
+
+export type TrainingWithCustomer={
+    id: number;
+    date: string;
+    duration: number;
+    activity: string;
+    customer: {
+        id: number;
+        firstname: string;
+        lastname: string;
+        streetaddress: string;
+        postcode: string;
+        city: string;
+        email: string;
+        phone: string;
+  };
+}
+
+
+
+export type TrainingForm={
+    date: string
+    duration:number
+    activity:string
+    customer: string
 }

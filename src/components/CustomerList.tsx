@@ -14,9 +14,9 @@ function CustomerList(){
     { field: 'lastname',  headerName: 'Lastname', flex: 1 },
     { field: 'streetaddress',  headerName: 'Streetaddress',flex:1.5 },
     { field: 'city', headerName: 'City', flex: 1 },
-    { field: 'email',  headerName: 'Email', flex: 1.5 },
+    { field: 'email',  headerName: 'Email', flex: 2.5 },
     { field: 'postcode',  headerName: 'postcode', flex: 1 },
-    { field: 'phone', headerName: 'Phone', flex: 1 },
+    { field: 'phone', headerName: 'Phone', flex: 1.5 },
     { field: '_links.self.href', headerName: '',
     renderCell:(params)=>
         <IconButton onClick={()=>handleDelete(params.row._links.self.href)}>
@@ -53,7 +53,19 @@ function CustomerList(){
             rows={customers || []}
             columns={columns}
             getRowId={(row) => row._links.self.href}
+
+            //tyylihommelit listan otsikkoon
+            sx={{
+            '& .MuiDataGrid-columnHeader': {
+                backgroundColor: '#dde3f9',
+            },
+            '& .MuiDataGrid-columnHeaderTitle': {
+            fontWeight: 'bold',
+            }
+            }}
+
             />
+
         </div>
         </>
     )

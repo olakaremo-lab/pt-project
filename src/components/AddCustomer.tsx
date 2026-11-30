@@ -1,5 +1,4 @@
 import { useState } from "react";
-import CustomerList from "./CustomerList";
 import type { CustomerForm } from "../types";
 import { addCustomer } from "../ptapi";
 import Button from '@mui/material/Button';
@@ -39,7 +38,7 @@ function AddCustomer({getCustomer}: AddCustomerProps){
     };
     return(
         <>
-        <Button onClick={handleClickOpen}>Add customer</Button>
+        <Button variant="outlined" onClick={handleClickOpen}>Add customer</Button>
         <Dialog open={open} onClose={handleClose}>
         <DialogTitle>New Customer</DialogTitle>
 
