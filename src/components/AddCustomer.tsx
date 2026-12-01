@@ -30,7 +30,7 @@ function AddCustomer({getCustomer}: AddCustomerProps){
     const handleClose = () =>{
         setOpen(false);
     }
-    const handleSubmit = () => {
+    const handleSave = () => {
         addCustomer(customer)
         .then(() => getCustomer())
         .catch(err => console.error(err))
@@ -46,7 +46,7 @@ function AddCustomer({getCustomer}: AddCustomerProps){
         <DialogActions>
 
           <Button onClick={handleClose}>Cancel</Button>
-          <Button onClick={handleSubmit}>Save</Button>
+          <Button onClick={handleSave}>Save</Button>
 
         </DialogActions>
       </Dialog>

@@ -15,7 +15,7 @@ function CustomerList(){
     { field: 'lastname',  headerName: 'Lastname', flex: 1 },
     { field: 'streetaddress',  headerName: 'Streetaddress',flex:1.5 },
     { field: 'city', headerName: 'City', flex: 1 },
-    { field: 'email',  headerName: 'Email', flex: 2.5 },
+    { field: 'email',  headerName: 'Email', flex: 2 },
     { field: 'postcode',  headerName: 'postcode', flex: 1 },
     { field: 'phone', headerName: 'Phone', flex: 1.5 },
     { field: '_links.self.href', headerName: 'Delete',

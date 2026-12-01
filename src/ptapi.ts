@@ -1,5 +1,7 @@
 import type { CustomerForm, TrainingForm } from "./types";
 
+//Customer fetchit:
+
 export function getAllCustomers(){
     return fetch(import.meta.env.VITE_API_URL+"customers")
         .then(response=>{
@@ -34,6 +36,8 @@ export function deleteCustomer(url: string){
     return response.json();
     })
 }
+
+    //Training fetchit:
 
 export function getAllTrainings(){
     return fetch(import.meta.env.VITE_API_URL+ "trainings")
